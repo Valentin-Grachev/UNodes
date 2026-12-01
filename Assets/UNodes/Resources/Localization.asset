@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Localization
   m_EditorClassIdentifier: 
   <DefaultLanguage>k__BackingField: 1
-  <SupportedLanguages>k__BackingField: 0000000001000000
+  <SupportedLanguages>k__BackingField: 000000000100000002000000
   <Translations>k__BackingField:
   - key: level
     values:

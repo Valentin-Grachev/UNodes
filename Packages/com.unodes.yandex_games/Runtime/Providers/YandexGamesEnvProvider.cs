@@ -63,6 +63,7 @@ namespace UNodes.YandexGames
             {
                 "ru" => Language.Russian,
                 "en" => Language.English,
+                "tr" => Language.Turkish,
 
                 _ => Language.English
             };

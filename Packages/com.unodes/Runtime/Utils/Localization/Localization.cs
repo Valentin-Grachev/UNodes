@@ -6,7 +6,7 @@ using UNodes.Extensions;
 
 namespace UNodes
 {
-    public enum Language { English = 0, Russian = 1 }
+    public enum Language { English = 0, Russian = 1, Turkish = 2, }
 
     public static class Localization
     {

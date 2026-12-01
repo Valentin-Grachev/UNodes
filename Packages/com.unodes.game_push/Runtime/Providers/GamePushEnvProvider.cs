@@ -69,6 +69,7 @@ namespace UNodes.GamePush
             {
                 "ru" => Language.Russian,
                 "en" => Language.English,
+                "tr" => Language.Turkish,
 
                 _ => Language.English
             };
