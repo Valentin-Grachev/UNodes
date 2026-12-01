@@ -133,7 +133,7 @@ namespace UNodes
             IsInitialized = true;
             OnInitialized?.Invoke();
 
-            SingleManager.Start();
+            LocatorManager.Start();
 
             Marking.GameplayReady();
         }
@@ -143,7 +143,7 @@ namespace UNodes
         {
             if (!IsInitialized) return;
 
-            SingleManager.Update();
+            LocatorManager.Update();
             ScreenState.Update();
         }
 
@@ -153,7 +153,7 @@ namespace UNodes
 
             Saves.FixedUpdate();
             GameTime.FixedUpdate();
-            SingleManager.FixedUpdate();
+            LocatorManager.FixedUpdate();
         }
 
 

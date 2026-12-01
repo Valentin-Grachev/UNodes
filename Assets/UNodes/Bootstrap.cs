@@ -7,7 +7,7 @@ namespace UNodes.Project
     {
         public override void Run(Action onFinished)
         {
-            var test = S<TestController>.Register(new());
+            var test = TestController.Register(new());
 
             onFinished?.Invoke();
         }

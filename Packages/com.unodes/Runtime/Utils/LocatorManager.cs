@@ -1,5 +1,5 @@
-
 using System.Collections.Generic;
+
 
 namespace UNodes
 {
@@ -8,31 +8,31 @@ namespace UNodes
     public interface IStartHandler { void Start(); }
 
 
-    public static class S<TController> where TController : class
+    public abstract class Service<TService> where TService : Service<TService>
     {
-        public static TController Item { get; private set; } = null;
-        public static bool IsExists => Item != null;
+        public static TService Inst { get; private set; }
 
-        public static TController Register(TController controller)
+        public static TService Register(TService service)
         {
-            SingleManager.Register(controller);
-            return Item = controller;
+            LocatorManager.Register(service);
+            Inst = service;
+            return Inst = service;
         }
     }
 
 
-    public static class SingleManager
+    public static class LocatorManager
     {
         private static List<IUpdateHandler> _updateHandlers = new();
         private static List<IFixedUpdateHandler> _fixedUpdateHandlers = new();
         private static List<IStartHandler> _startHandlers = new();
 
 
-        public static void Register<TController>(TController controller) where TController : class
+        public static void Register<TService>(TService service) where TService : class
         {
-            if (controller is IUpdateHandler) _updateHandlers.Add(controller as IUpdateHandler);
-            if (controller is IFixedUpdateHandler) _fixedUpdateHandlers.Add(controller as IFixedUpdateHandler);
-            if (controller is IStartHandler) _startHandlers.Add(controller as IStartHandler);
+            if (service is IUpdateHandler) _updateHandlers.Add(service as IUpdateHandler);
+            if (service is IFixedUpdateHandler) _fixedUpdateHandlers.Add(service as IFixedUpdateHandler);
+            if (service is IStartHandler) _startHandlers.Add(service as IStartHandler);
         }
 
 
