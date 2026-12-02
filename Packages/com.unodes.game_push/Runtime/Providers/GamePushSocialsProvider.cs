@@ -1,12 +1,16 @@
 using System;
 using Cysharp.Threading.Tasks;
-using GamePush;
 using UnityEngine;
+
+#if GAMEPUSH
+using GamePush;
+#endif
 
 namespace UNodes.GamePush
 {
     public class GamePushSocialsProvider : Socials.Provider
     {
+#if GAMEPUSH
         private bool _isSupportInvite;
         private bool _isSupportOpenUrl;
 
@@ -54,5 +58,14 @@ namespace UNodes.GamePush
                 onGameWasRated?.Invoke(wasRated);
             }
         }
+#else
+        public override bool IsSupportInvite => throw new NotImplementedException();
+        public override bool IsRateGameAvailable => throw new NotImplementedException();
+        public override bool IsSupportOpenUrl => throw new NotImplementedException();
+        public override void Initialize(Action onInitialized) => throw new NotImplementedException();
+        public override void Invite() => throw new NotImplementedException();
+        public override void OpenUrl(string url) => throw new NotImplementedException();
+        public override void RateGame(Action<bool> onGameWasRated) => throw new NotImplementedException();
+#endif
     }
 }

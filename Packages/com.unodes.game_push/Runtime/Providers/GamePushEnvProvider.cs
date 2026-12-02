@@ -1,13 +1,18 @@
 using System;
 using Cysharp.Threading.Tasks;
-using GamePush;
 using UnityEngine;
 using UNodes.Data;
+
+#if GAMEPUSH
+using GamePush;
+#endif
+
 
 namespace UNodes.GamePush
 {
     public class GamePushEnvProvider : Env.Provider
     {
+#if GAMEPUSH
         private Language _deviceLanguage;
         private bool _isDesktop;
         private bool _gameIsPaused = false;
@@ -74,5 +79,14 @@ namespace UNodes.GamePush
                 _ => Language.English
             };
         }
+#else
+        public override EnvKey EnvKey => throw new NotImplementedException();
+        public override string PlatformName => throw new NotImplementedException();
+        public override bool IsMobile => throw new NotImplementedException();
+        public override bool IsDesktop => throw new NotImplementedException();
+        public override Language DeviceLanguage => throw new NotImplementedException();
+        public override DateTime GetServerTime() => throw new NotImplementedException();
+        public override void Initialize(Action onInitialized) => throw new NotImplementedException();
+#endif
     }
 }

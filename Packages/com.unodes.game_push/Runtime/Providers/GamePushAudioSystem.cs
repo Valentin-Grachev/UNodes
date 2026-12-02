@@ -1,12 +1,17 @@
 using System;
 using Cysharp.Threading.Tasks;
-using GamePush;
 using UnityEngine.Audio;
+
+#if GAMEPUSH
+using GamePush;
+#endif
+
 
 namespace UNodes.GamePush
 {
     public class GamePushAudioSystem : AudioSystem.Provider
     {
+#if GAMEPUSH
         private const string MusicVolume = "MusicVolume";
         private const string SoundVolume = "SoundVolume";
         private const float MutedVolume = -80f;
@@ -90,5 +95,21 @@ namespace UNodes.GamePush
             appliedEnabled = enabled;
             return changed;
         }
+#else
+        public override bool MusicIsEnabled 
+        { 
+            get => throw new NotImplementedException(); 
+            set => throw new NotImplementedException(); 
+        }
+        public override bool SoundIsEnabled 
+        { 
+            get => throw new NotImplementedException(); 
+            set => throw new NotImplementedException(); 
+        }
+
+        public override void Initialize(Action onInitialized) => throw new NotImplementedException();
+
+#endif
+
     }
 }

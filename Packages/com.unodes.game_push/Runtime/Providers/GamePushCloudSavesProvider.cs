@@ -1,8 +1,12 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using GamePush;
 using UnityEngine;
+
+#if GAMEPUSH
+using GamePush;
+#endif
+
 
 namespace UNodes.GamePush
 {
@@ -10,6 +14,7 @@ namespace UNodes.GamePush
     {
         [SerializeField] private string _saveKey = "saveData";
 
+#if GAMEPUSH
         private string _saveData = string.Empty;
         private readonly List<Action<bool>> _pendingCommits = new();
         private bool _syncInProgress;
@@ -81,5 +86,13 @@ namespace UNodes.GamePush
             GP_Player.OnSyncComplete -= OnSyncComplete;
             GP_Player.OnSyncError -= OnSyncError;
         }
+
+#else
+        public override bool IsSupportCloudSaves => throw new NotImplementedException();
+        public override void Commit(string saveDataString, Action<bool> onHandled = null) => throw new NotImplementedException();
+        public override string GetSaveDataString() => throw new NotImplementedException();
+        public override void Initialize(Action onInitialized) => throw new NotImplementedException();
+#endif
+
     }
 }
