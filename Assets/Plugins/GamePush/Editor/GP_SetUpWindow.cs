@@ -26,7 +26,8 @@ namespace GamePushEditor
 
         private static int _menuOpened;
 
-        private static SavedDataSO DataLinker => Resources.Load<SavedDataSO>("GP_DataLinker");
+        private static SavedDataSO DataLinker => AssetDatabase.LoadAssetAtPath<SavedDataSO>(
+            "Assets/Plugins/GamePush/Editor/Resources/GP_DataLinker.asset");
 
         [MenuItem("Tools/GamePush")]
         private static void ShowWindow()

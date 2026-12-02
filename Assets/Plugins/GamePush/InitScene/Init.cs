@@ -1,3 +1,4 @@
+#if !DISABLE_GAMEPUSH
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using GamePush;
@@ -13,3 +14,4 @@ namespace GamePush.Initialization
         }
     }
 }
+#endif
