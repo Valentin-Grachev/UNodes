@@ -13,7 +13,6 @@ namespace UNodes.Providers.Test
         [SerializeField] private DeviceType _deviceType;
         [SerializeField] private Language _deviceLanguage = Language.English;
 
-        public override EnvKey EnvKey => EnvKey.Test;
         public override string PlatformName => _platformName;
         public override bool IsMobile => _deviceType == DeviceType.Mobile;
         public override bool IsDesktop => _deviceType == DeviceType.Desktop;

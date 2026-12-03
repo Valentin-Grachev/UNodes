@@ -1,8 +1,8 @@
 namespace UNodes.Data
 {
-    public enum EnvKey
+    public enum ConfigKey
     {
-        Default,
+        Default = 0,
         Test,
         YandexGames,
         GamePush,

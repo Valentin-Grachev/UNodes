@@ -80,7 +80,6 @@ namespace UNodes.GamePush
             };
         }
 #else
-        public override EnvKey EnvKey => throw new NotImplementedException();
         public override string PlatformName => throw new NotImplementedException();
         public override bool IsMobile => throw new NotImplementedException();
         public override bool IsDesktop => throw new NotImplementedException();

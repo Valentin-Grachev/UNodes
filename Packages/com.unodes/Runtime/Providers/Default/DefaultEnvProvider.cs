@@ -11,7 +11,6 @@ namespace UNodes.Providers.Default
 
         public override DateTime GetServerTime() => DateTime.UtcNow;
 
-        public override EnvKey EnvKey => EnvKey.Default;
         public override string PlatformName => "Default";
         public override bool IsMobile => false;
         public override bool IsDesktop => true;

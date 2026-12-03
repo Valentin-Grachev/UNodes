@@ -12,8 +12,6 @@ namespace UNodes.YandexGames
         private bool _gameIsPaused = false;
 
 
-        public override EnvKey EnvKey => EnvKey.YandexGames;
-
         public override string PlatformName => "YandexGames";
 
         public override bool IsMobile => !_isDesktop;

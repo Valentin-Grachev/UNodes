@@ -19,8 +19,8 @@ namespace UNodes
         private static ProviderConfiguration _configuration;
         
 
-        [SerializeField] private EnvKey _editorConfigurationKey;
-        [SerializeField] private EnvKey _buildConfigurationKey;
+        [SerializeField] private ConfigKey _editorConfigurationKey;
+        [SerializeField] private ConfigKey _buildConfigurationKey;
         [Space]
         [SerializeField] private BaseBootstrap _controllerCreator;
         [SerializeField] private BasePaymentHandler _paymentHandler;
@@ -60,10 +60,10 @@ namespace UNodes
 
             _configuration = Resources.Load<ProviderConfiguration>("DefaultConfiguration");
             
-            if (configurationKey != EnvKey.Default)
+            if (configurationKey != ConfigKey.Default)
             {
                 _configuration = _configurations.FindOrExeption
-                    (configuration => configuration.EnvProvider.EnvKey == configurationKey);
+                    (configuration => configuration.ConfigKey == configurationKey);
             }
 
             Saves.SetSaveEncoder(_saveEncoder);

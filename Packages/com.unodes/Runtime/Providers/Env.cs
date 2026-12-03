@@ -8,7 +8,6 @@ namespace UNodes
     {
         public abstract class Provider : CommonProvider
         {
-            public abstract EnvKey EnvKey { get; }
             public abstract string PlatformName { get; }
             public abstract bool IsMobile { get; }
             public abstract bool IsDesktop { get; }
@@ -41,7 +40,6 @@ namespace UNodes
             }
         }
 
-        public static EnvKey EnvKey => _provider.EnvKey;
         public static string PlatformName => _provider.PlatformName;
         public static bool IsMobile => _provider.IsMobile;
         public static bool IsDesktop => _provider.IsDesktop;
