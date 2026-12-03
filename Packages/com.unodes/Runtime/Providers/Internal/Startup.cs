@@ -19,15 +19,13 @@ namespace UNodes
         private static ProviderConfiguration _configuration;
         
 
-        [SerializeField] private ConfigKey _editorConfigurationKey;
-        [SerializeField] private ConfigKey _buildConfigurationKey;
+        [SerializeField] private ProviderConfiguration _editorConfiguration;
+        [SerializeField] private ProviderConfiguration _buildConfiguration;
         [Space]
         [SerializeField] private BaseBootstrap _controllerCreator;
         [SerializeField] private BasePaymentHandler _paymentHandler;
         [SerializeField] private BaseSaveEncoder _saveEncoder;
         [SerializeField] private RectTransform _defaultViewerContainer;
-        [Space]
-        [SerializeField] private List<ProviderConfiguration> _configurations;
 
 
 
@@ -55,16 +53,9 @@ namespace UNodes
             new ScreenState();
             ViewerSettings.SetDefaultContainer(_defaultViewerContainer);
 
-            var configurationKey = Env.IsEditor ? 
-                _editorConfigurationKey : _buildConfigurationKey;
-
-            _configuration = Resources.Load<ProviderConfiguration>("DefaultConfiguration");
-            
-            if (configurationKey != ConfigKey.Default)
-            {
-                _configuration = _configurations.FindOrExeption
-                    (configuration => configuration.ConfigKey == configurationKey);
-            }
+            _configuration = Env.IsEditor ? _editorConfiguration : _buildConfiguration;
+            _configuration ??= Resources.Load<ProviderConfiguration>("DefaultConfiguration");
+           
 
             Saves.SetSaveEncoder(_saveEncoder);
             Saves.SetLocalAutosaveTimeInterval(_configuration.LocalAutosaveIntervalSec);

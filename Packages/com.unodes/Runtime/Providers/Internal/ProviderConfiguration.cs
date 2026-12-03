@@ -1,6 +1,5 @@
 using NaughtyAttributes;
 using UnityEngine;
-using UNodes.Data;
 using UNodes.Providers.Default;
 
 
@@ -8,9 +7,6 @@ namespace UNodes.Providers
 {
     public class ProviderConfiguration : MonoBehaviour
     {
-        [field: SerializeField] public ConfigKey ConfigKey { get; private set; }
-
-        [HorizontalLine]
         [SerializeField] private EnableValue<float> _localAutosaveIntervalSec = new()
         {
             enabled = true,
