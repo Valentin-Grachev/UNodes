@@ -14,13 +14,6 @@
       "dependencies": {},
       "hash": "b11d62b28c5fcbe242988f9f8d451deb925cf23b"
     },
-    "com.kyrylokuzyk.primetween": {
-      "version": "1.5.3",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {},
-      "url": "https://registry.npmjs.org"
-    },
     "com.unity.2d.animation": {
       "version": "13.0.6",
       "depth": 1,
