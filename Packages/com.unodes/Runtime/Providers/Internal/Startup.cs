@@ -22,7 +22,7 @@ namespace UNodes
         [SerializeField] private ProviderConfiguration _editorConfiguration;
         [SerializeField] private ProviderConfiguration _buildConfiguration;
         [Space]
-        [SerializeField] private BaseBootstrap _controllerCreator;
+        [SerializeField] private BaseBootstrap _bootstrap;
         [SerializeField] private BasePaymentHandler _paymentHandler;
         [SerializeField] private BaseSaveEncoder _saveEncoder;
         [SerializeField] private RectTransform _defaultViewerContainer;
@@ -80,7 +80,7 @@ namespace UNodes
                 if (initProcessCount == 0)
                 {
                     OnAllProvidersInitialized();
-                    _controllerCreator.Run(onFinished: FinishInitialization);
+                    _bootstrap.Run(onFinished: FinishInitialization);
                 }
             }
 
