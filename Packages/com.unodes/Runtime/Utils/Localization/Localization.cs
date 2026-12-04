@@ -12,7 +12,6 @@ namespace UNodes
     {
         public static event Action OnLanguageChanged;
         public static Language Language { get; private set; }
-        public static IReadOnlyList<Language> SupportedLanguages => _config.SupportedLanguages;
 
         private static LocalizationConfig _config;
         private static Dictionary<string, Translation> _translations = new();
@@ -34,13 +33,13 @@ namespace UNodes
 
         private static void SetLanguage(Language language)
         {
-            var languageIsSupported = _config.SupportedLanguages.Contains(language);
+            var languageIsSupported = _config.SupportedLanguages.Exists(data => data.language == language);
             Language = languageIsSupported ? language : _config.DefaultLanguage;
         }
 
         public static void ChangeLanguage(Language language)
         {
-            if (!_config.SupportedLanguages.Contains(language))
+            if (!_config.SupportedLanguages.Exists(data => data.language == language))
                 throw new Exception($"[Localization] Language {language} is not supported!");
 
             SetLanguage(language);

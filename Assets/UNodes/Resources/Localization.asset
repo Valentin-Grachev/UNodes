@@ -13,11 +13,21 @@ MonoBehaviour:
   m_Name: Localization
   m_EditorClassIdentifier: 
   <DefaultLanguage>k__BackingField: 1
-  <SupportedLanguages>k__BackingField: 000000000100000002000000
+  <SupportedLanguages>k__BackingField:
+  - language: 0
+    column: 1
+  - language: 1
+    column: 2
   <Translations>k__BackingField:
-  - key: level
+  - key: test
     values:
     - language: 0
-      value: Level
+      value: Testo
     - language: 1
-      value: "\u0423\u0440\u043E\u0432\u0435\u043D\u044C"
+      value: "\u0422\u0435\u0441\u0442\u043E\r"
+  - key: aboba
+    values:
+    - language: 0
+      value: Mega Aboba, 1r.'
+    - language: 1
+      value: "\u041C\u0435\u0433\u0430 \u0430\u0431\u043E\u0431\u0430 2000 1\u0431\u043F."

@@ -12,7 +12,7 @@ namespace UNodes.Data
 
     public enum TableKey
     {
-        Default = 0,
+        Localization = 0,
     }
 
 

@@ -12,9 +12,13 @@ namespace UNodes.GamePush
 {
     public class GamePushCloudSavesProvider : CloudSaves.Provider
     {
-        [SerializeField] private string _saveKey = "saveData";
+
 
 #if GAMEPUSH
+
+        [SerializeField] private string _saveKey = "saveData";
+
+
         private string _saveData = string.Empty;
         private readonly List<Action<bool>> _pendingCommits = new();
         private bool _syncInProgress;
