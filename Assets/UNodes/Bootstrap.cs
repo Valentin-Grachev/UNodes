@@ -5,11 +5,9 @@ namespace UNodes.Project
 {
     public class Bootstrap : BaseBootstrap
     {
-        public override void Run(Action onFinished)
+        public override void Run(Action onCompleted)
         {
-            var test = TestController.Register(new());
-
-            onFinished?.Invoke();
+            onCompleted?.Invoke();
         }
     }
 }

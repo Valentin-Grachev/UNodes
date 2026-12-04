@@ -12,10 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e47176fd648b92b4e9ce31d45b6644ed, type: 3}
   m_Name: Tables
   m_EditorClassIdentifier: UNodes::UNodes.TableManager
-  _tableInfos:
-  - <Key>k__BackingField: 0
-    _webId: 1IePc4y4KMbMUf-Se9vrm_2XpLivY6042UgErqRe2wP0
-    _gid: 0
-    _open: 0
+  _tableInfos: []
   _loadables:
   - {fileID: 11400000, guid: caacff124844f2746af72b790d6ed386, type: 2}

@@ -12,22 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4aa8029ac965644196e94555a5d6d12, type: 3}
   m_Name: Localization
   m_EditorClassIdentifier: 
-  <DefaultLanguage>k__BackingField: 1
+  <DefaultLanguage>k__BackingField: 0
   <SupportedLanguages>k__BackingField:
   - language: 0
     column: 1
-  - language: 1
-    column: 2
-  <Translations>k__BackingField:
-  - key: test
-    values:
-    - language: 0
-      value: Testo
-    - language: 1
-      value: "\u0422\u0435\u0441\u0442\u043E\r"
-  - key: aboba
-    values:
-    - language: 0
-      value: Mega Aboba, 1r.'
-    - language: 1
-      value: "\u041C\u0435\u0433\u0430 \u0430\u0431\u043E\u0431\u0430 2000 1\u0431\u043F."
+  <Translations>k__BackingField: []
