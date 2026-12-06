@@ -1,22 +1,76 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace UNodes.Extensions
 {
-    public static class Extensions
+    public static class ListExtensions
     {
         
-        public static T FindOrExeption<T>(this List<T> list, Predicate<T> predicate)
+        public static T FindOrException<T>(this IReadOnlyList<T> list, Predicate<T> predicate)
         {
-            int index = list.FindIndex(predicate);
-            if (index >= 0) return list[index];
+            for (int i = 0; i < list.Count; i++)
+            {
+                T item = list[i];
+                if (predicate(item)) return item;
+            }
 
-            throw new Exception("List does not contain the element!");
+            throw new InvalidOperationException("List does not contain the element!");
+        }
+
+        public static bool TryFind<T>(this IReadOnlyList<T> list, Predicate<T> predicate, out T result)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                T item = list[i];
+
+                if (predicate(item))
+                {
+                    result = item;
+                    return true;
+                }
+            }
+
+            result = default;
+            return false;
         }
 
 
-        public static T ToEnum<T>(this string enumString) where T : Enum
-            => (T)Enum.Parse(typeof(T), enumString);
 
     }
+
+
+    public static class VectorExtensions
+    {
+        public static Vector2 SetX(this Vector2 vector, float value)
+            => new Vector2(value, vector.y);
+
+        public static Vector2 SetY(this Vector2 vector, float value)
+            => new Vector2(vector.x, value);
+
+        public static Vector3 SetX(this Vector3 vector, float value)
+        => new Vector3(value, vector.y, vector.z);
+
+        public static Vector3 SetY(this Vector3 vector, float value)
+            => new Vector3(vector.x, value, vector.z);
+
+        public static Vector3 SetZ(this Vector3 vector, float value)
+            => new Vector3(vector.x, vector.y, value);
+
+    }
+
+
+
+
+
+
+
+
+    public static class ParseExtensions
+    {
+        public static T ToEnum<T>(this string enumString) where T : Enum
+            => (T)Enum.Parse(typeof(T), enumString);
+    }
+
+
 }
