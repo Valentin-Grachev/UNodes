@@ -1,60 +1,53 @@
-using System;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using System.Collections.Generic;
+using System.Text;
 
 namespace UNodes.Project
 {
     public class SaveEncoder : BaseSaveEncoder
     {
-        [Serializable] private class DictionaryWrapper
-        {
-            public List<string> keys = new();
-            public List<string> values = new();
-        }
-
+        private const char KEY_VALUE_SEPARATOR = '¦';
+        private const char PAIR_SEPARATOR = '‖';
 
         public override Dictionary<string, string> Decode(string saveDataString)
         {
-            if (string.IsNullOrEmpty(saveDataString)) 
-                return new Dictionary<string, string>();
+            var result = new Dictionary<string, string>();
 
-            return JsonToDictionary(saveDataString);
-        }
+            if (string.IsNullOrEmpty(saveDataString))
+                return result;
 
+            var pairs = saveDataString.Split(PAIR_SEPARATOR);
 
-        public override string Encode(Dictionary<string, string> saveData)
-            => DictionaryToJson(saveData);
-
-
-
-
-        private string DictionaryToJson(Dictionary<string, string> dictionary)
-        {
-            var wrapper = new DictionaryWrapper();
-
-            foreach (var pair in dictionary)
+            foreach (var pair in pairs)
             {
-                wrapper.keys.Add(pair.Key);
-                wrapper.values.Add(pair.Value);
+                int index = pair.IndexOf(KEY_VALUE_SEPARATOR);
+
+                if (index < 0) continue;
+
+                string key = pair.Substring(0, index);
+                string value = pair.Substring(index + 1);
+
+                result[key] = value;
             }
 
-            return JsonUtility.ToJson(wrapper);
+            return result;
         }
 
-        private Dictionary<string, string> JsonToDictionary(string json)
+        public override string Encode(Dictionary<string, string> saveData)
         {
-            var wrapper = JsonUtility.FromJson<DictionaryWrapper>(json);
-            var dictionary = new Dictionary<string, string>();
+            var builder = new StringBuilder();
 
-            if (wrapper == null || wrapper.keys == null || wrapper.values == null)
-                return dictionary;
+            foreach (var pair in saveData)
+            {
+                if (builder.Length > 0)
+                    builder.Append(PAIR_SEPARATOR);
 
-            for (int i = 0; i < Math.Min(wrapper.keys.Count, wrapper.values.Count); i++)
-                dictionary[wrapper.keys[i]] = wrapper.values[i];
+                builder.Append(pair.Key);
+                builder.Append(KEY_VALUE_SEPARATOR);
+                builder.Append(pair.Value);
+            }
 
-            return dictionary;
+            return builder.ToString();
         }
 
-        
     }
 }
