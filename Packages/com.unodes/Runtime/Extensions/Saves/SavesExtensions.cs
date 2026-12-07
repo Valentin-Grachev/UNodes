@@ -1,11 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 
 namespace UNodes.Extensions
 {
     public static class SavesExtensions
     {
+        public static char DictionaryPairSeparator = '/';
+        public static char DictionaryKeyValueSeparator = ':';
+
+
         public static string ToSaveString(this bool value) 
             => value ? "1" : "0";
 
@@ -27,14 +32,14 @@ namespace UNodes.Extensions
 
 
         public static Dictionary<TKey, TValue> SaveStringToDictionary<TKey, TValue>(
-            this string data, char keyValueSeparator, char pairSeparator, Func<string, TKey> keyParser, Func<string, TValue> valueParser)
+            this string data, Func<string, TKey> keyParser, Func<string, TValue> valueParser)
         {
             var dictionary = new Dictionary<TKey, TValue>();
             if (string.IsNullOrEmpty(data)) return dictionary;
 
-            foreach (string pair in data.Split(pairSeparator))
+            foreach (string pair in data.Split(DictionaryPairSeparator))
             {
-                int separatorIndex = pair.IndexOf(keyValueSeparator);
+                int separatorIndex = pair.IndexOf(DictionaryKeyValueSeparator);
 
                 if (separatorIndex < 0)
                     throw new FormatException($"Invalid pair: {pair}");
@@ -48,6 +53,26 @@ namespace UNodes.Extensions
             return dictionary;
         }
 
+        public static string ToSaveString<TKey, TValue>(this Dictionary<TKey, TValue> dictionary,
+            Func<TKey, string> keyParser, Func<TValue, string> valueParser)
+        {
+            if (dictionary == null || dictionary.Count == 0)
+                return string.Empty;
+
+            var builder = new StringBuilder();
+
+            foreach (var pair in dictionary)
+            {
+                if (builder.Length > 0)
+                    builder.Append(DictionaryPairSeparator);
+
+                builder.Append(keyParser(pair.Key));
+                builder.Append(DictionaryKeyValueSeparator);
+                builder.Append(valueParser(pair.Value));
+            }
+
+            return builder.ToString();
+        }
 
 
 
