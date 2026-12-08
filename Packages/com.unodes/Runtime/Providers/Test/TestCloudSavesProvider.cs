@@ -31,7 +31,7 @@ namespace UNodes.Providers.Test
             bool success = !_simulateCommitError;
 
             var logMessage = success ? 
-                $"[Test Cloud Saves] Commit SUCCESS.\nData string: {saveDataString}" :
+                $"[Test Cloud Saves] Commit SUCCESS.\nData string:\n {saveDataString}" :
                 "[Test Cloud Saves] Commit error.";
 
             if (_showLogs) Debug.Log(logMessage);

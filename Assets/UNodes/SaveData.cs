@@ -8,7 +8,6 @@ public class SaveData : BaseSaveData
 {
 
 
-
     protected override Dictionary<string, string> GetSaveData()
     {
         return new Dictionary<string, string>();

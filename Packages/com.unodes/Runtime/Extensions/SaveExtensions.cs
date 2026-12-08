@@ -1,14 +1,16 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 
 namespace UNodes.Extensions
 {
-    public static class SavesExtensions
+    public static class SaveExtensions
     {
-        public static char DictionaryPairSeparator = '/';
-        public static char DictionaryKeyValueSeparator = ':';
+        private static char DictionaryPairSeparator = '\u202F';
+        private static char DictionaryKeyValueSeparator = '\u200B';
+        private static char ListValueSeparator = '\u2009';
 
 
         public static string ToSaveString(this bool value) 
@@ -28,6 +30,30 @@ namespace UNodes.Extensions
 
         public static int SaveStringToInt(this string data)
             => int.Parse(data, CultureInfo.InvariantCulture);
+
+
+        public static List<T> SaveStringToList<T>(this string data, Func<string, T> valueParser)
+        {
+            if (string.IsNullOrEmpty(data))
+                return new List<T>();
+
+            string[] values = data.Split(ListValueSeparator);
+            List<T> list = new List<T>(values.Length);
+
+            foreach (string value in values)
+                list.Add(valueParser(value));
+
+            return list;
+        }
+
+        public static string ToSaveString<T>(this List<T> list, Func<T, string> valueParser)
+        {
+            if (list == null || list.Count == 0)
+                return string.Empty;
+
+            return string.Join(ListValueSeparator.ToString(), list.Select(valueParser));
+        }
+
 
 
 

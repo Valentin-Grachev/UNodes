@@ -119,6 +119,97 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &430483054
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 430483055}
+  - component: {fileID: 430483057}
+  - component: {fileID: 430483056}
+  m_Layer: 0
+  m_Name: Test
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &430483055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430483054}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 445785631}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &430483056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430483054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76b0a687f6e9a314d9522c4b4d46d651, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UNodes::UNodes.Providers.Test.TestCloudSavesProvider
+  _simulateSupportCloudSaves: 1
+  _showLogs: 1
+  _simulateCommitError: 0
+--- !u!114 &430483057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430483054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd3d280ff7599a341b5a89c3d380d39c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UNodes::UNodes.Providers.ProviderConfiguration
+  <Symbol>k__BackingField: 
+  _localAutosaveIntervalSec:
+    enabled: 1
+    value: 1
+  _cloudAutosaveIntervalSec:
+    enabled: 1
+    value: 2
+  <ShowBannerOnStart>k__BackingField: 1
+  <HideBannerIfNoAdsPurchased>k__BackingField: 1
+  <InterstitialCooldownSec>k__BackingField: 60
+  _envProvider:
+    enabled: 0
+    value: {fileID: 0}
+  _adsProvider:
+    enabled: 0
+    value: {fileID: 0}
+  _cloudSavesProvider:
+    enabled: 1
+    value: {fileID: 430483056}
+  _paymentsProvider:
+    enabled: 0
+    value: {fileID: 0}
+  _socialsProvider:
+    enabled: 0
+    value: {fileID: 0}
+  _markingProvider:
+    enabled: 0
+    value: {fileID: 0}
+  _audioSystemProvider:
+    enabled: 0
+    value: {fileID: 0}
 --- !u!1 &445785629
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,6 +245,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3861668195662298306}
+  - {fileID: 430483055}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &445785632
@@ -168,7 +260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8246ae7a1d77c8d41b22f5446b35b9ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _editorConfiguration: {fileID: 0}
+  _editorConfiguration: {fileID: 430483057}
   _buildConfigurations:
   - {fileID: 3861668195662298311}
   _bootstrap: {fileID: 445785635}

@@ -4,8 +4,8 @@ using UNodes;
 
 public class SaveEncoder : BaseSaveEncoder
 {
-    private const char KEY_VALUE_SEPARATOR = '¦';
-    private const char PAIR_SEPARATOR = '‖';
+    private const char KEY_VALUE_SEPARATOR = '\u3164';
+    private const char PAIR_SEPARATOR = '\n';
 
     public override Dictionary<string, string> Decode(string saveDataString)
     {
