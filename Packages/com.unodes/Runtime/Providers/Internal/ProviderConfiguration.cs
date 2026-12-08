@@ -7,6 +7,8 @@ namespace UNodes.Providers
 {
     public class ProviderConfiguration : MonoBehaviour
     {
+        [field: SerializeField] public string Symbol { get; private set; }
+        [HorizontalLine]
         [SerializeField] private EnableValue<float> _localAutosaveIntervalSec = new()
         {
             enabled = true,

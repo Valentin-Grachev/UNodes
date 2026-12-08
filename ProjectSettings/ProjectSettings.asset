@@ -833,7 +833,7 @@ PlayerSettings:
     Stadia: DOTWEEN
     Standalone: 
     VisionOS: 
-    WebGL: GAMEPUSH_
+    WebGL: GAMEPUSH
     Windows Store Apps: 
     XboxOne: 
     iPhone: 

@@ -1,15 +1,16 @@
 using System;
+using UNodes;
 
-
-namespace UNodes.Project
+public class Bootstrap : BaseBootstrap
 {
-    public class Bootstrap : BaseBootstrap
+    public override string GetBuildConfigurationSymbol()
     {
-        public override void Run(Action onCompleted)
-        {
-            onCompleted?.Invoke();
-        }
+        return string.Empty;
+    }
+
+    public override void Run(Action onCompleted)
+    {
+        onCompleted?.Invoke();
     }
 }
-
 

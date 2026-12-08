@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UNodes.Extensions;
-using UNodes.Data;
 
 namespace UNodes
 {
@@ -50,7 +49,7 @@ namespace UNodes
                     saveData = cloudSaveData;
             }
 
-            SaveData.RestoreFromSaveData(saveData);
+            BaseSaveData.RestoreFromSaveDataStatic(saveData);
         }
 
 
@@ -150,14 +149,14 @@ namespace UNodes
 
         private static string CreateSaveDataString()
         {
-            SaveData.SaveTime = Env.TimeNowUtc;
-            var saveData = SaveData.GetSaveData();
+            BaseSaveData.SaveTime = Env.TimeNowUtc;
+            var saveData = BaseSaveData.GetSaveDataStatic();
 
             return _encoder.Encode(saveData);
         }
 
         private static DateTime GetSaveTime(Dictionary<string, string> saveData)
-            => saveData.GetValueOrDefault(SaveData.SAVE_TIME, "0").SaveStringToDateTime();
+            => saveData.GetValueOrDefault(BaseSaveData.SAVE_TIME, "0").SaveStringToDateTime();
 
 
     }

@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UNodes.Data;
-using UNodes.Extensions;
 using UNodes.Providers;
 
 namespace UNodes
@@ -20,12 +18,14 @@ namespace UNodes
         
 
         [SerializeField] private ProviderConfiguration _editorConfiguration;
-        [SerializeField] private ProviderConfiguration _buildConfiguration;
+        [SerializeField] private List<ProviderConfiguration> _buildConfigurations;
         [Space]
         [SerializeField] private BaseBootstrap _bootstrap;
         [SerializeField] private BasePaymentHandler _paymentHandler;
+        [SerializeField] private BaseSaveData _saveData;
         [SerializeField] private BaseSaveEncoder _saveEncoder;
         [SerializeField] private RectTransform _defaultViewerContainer;
+        
 
 
 
@@ -53,9 +53,12 @@ namespace UNodes
             new ScreenState();
             ViewerSettings.SetDefaultContainer(_defaultViewerContainer);
 
-            _configuration = Env.IsEditor ? _editorConfiguration : _buildConfiguration;
+            _configuration = Env.IsEditor ? _editorConfiguration : 
+                _buildConfigurations.Find(config => config.Symbol == _bootstrap.GetBuildConfigurationSymbol());
+
             _configuration ??= Resources.Load<ProviderConfiguration>("DefaultConfiguration");
            
+            BaseSaveData.SetHandler(_saveData);
 
             Saves.SetSaveEncoder(_saveEncoder);
             Saves.SetLocalAutosaveTimeInterval(_configuration.LocalAutosaveIntervalSec);
@@ -92,7 +95,7 @@ namespace UNodes
             Localization.Initialize(Env.DeviceLanguage);
 
             Saves.InitializeSaveData();
-            GameTime.Initialize(SaveData.SaveTime, Env.TimeNowUtc);
+            GameTime.Initialize(BaseSaveData.SaveTime, Env.TimeNowUtc);
 
             if (Payments.IsSupportPayments)
             {
@@ -104,16 +107,16 @@ namespace UNodes
 
             if (_configuration.ShowBannerOnStart)
             {
-                bool needHideBanner = _configuration.HideBannerIfNoAdsPurchased && SaveData.NoAdsIsPurchased;
+                bool needHideBanner = _configuration.HideBannerIfNoAdsPurchased && BaseSaveData.NoAdsIsPurchased;
                 Ads.SetBanner(!needHideBanner);
             }
 
             Payments.OnPaymentHandled += OnPaymentHandled;
         }
 
-        private void OnPaymentHandled(ProductKey productKey, bool success)
+        private void OnPaymentHandled(string productKey, bool success)
         {
-            if (success && productKey == ProductKey.NoAds && _configuration.HideBannerIfNoAdsPurchased)
+            if (success && BaseSaveData.NoAdsIsPurchased && _configuration.HideBannerIfNoAdsPurchased)
                 Ads.SetBanner(false);
         }
 

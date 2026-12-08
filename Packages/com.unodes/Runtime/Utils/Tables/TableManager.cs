@@ -4,7 +4,6 @@ using NaughtyAttributes;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Networking;
-using UNodes.Data;
 
 
 namespace UNodes
@@ -15,7 +14,7 @@ namespace UNodes
     {
         [Serializable] private class TableInfo
         {
-            [field: SerializeField] public TableKey Key { get; private set; }
+            [field: SerializeField] public string Key { get; private set; }
 
             [SerializeField] private string _webId;
             [SerializeField] private string _gid;
@@ -41,7 +40,7 @@ namespace UNodes
         [SerializeField] private List<TableInfo> _tableInfos;
         [SerializeField] private List<TableLoadable> _loadables;
 
-        private Dictionary<TableKey, Table> _tablesDictionary;
+        private Dictionary<string, Table> _tablesDictionary;
 
 
         [Button("Request Data")]
@@ -58,7 +57,7 @@ namespace UNodes
                 return;
             }
 
-            var tables = new Dictionary<TableKey, Table>();
+            var tables = new Dictionary<string, Table>();
             int loadingTables = _tableInfos.Count;
             bool success = true;
 
@@ -121,7 +120,7 @@ namespace UNodes
         }
 
 
-        private bool LoadTableDataToAssets(Dictionary<TableKey, Table> tables)
+        private bool LoadTableDataToAssets(Dictionary<string, Table> tables)
         {
             bool success = true;
 

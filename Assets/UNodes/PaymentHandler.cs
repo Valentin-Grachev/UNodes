@@ -1,21 +1,14 @@
-using UNodes.Data;
+using UNodes;
 
-namespace UNodes.Project
+public class PaymentHandler : BasePaymentHandler
 {
-    public class PaymentHandler :  BasePaymentHandler
+    public override void ApplyPurchaseReward(string productKey)
     {
-        public override void ApplyPurchaseReward(ProductKey productKey)
+        switch (productKey)
         {
-            switch (productKey)
-            {
-                case ProductKey.NoAds:
-                    SaveData.NoAdsIsPurchased = true;
-                    break;
-
-                default:
-                    break;
-            }
+            default:
+                break;
         }
-
     }
+
 }

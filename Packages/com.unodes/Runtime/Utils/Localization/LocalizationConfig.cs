@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UNodes.Data;
 
 
 namespace UNodes
@@ -34,9 +33,9 @@ namespace UNodes
         [field: SerializeField] public List<Translation> Translations { get; private set; }
 
 
-        public override void LoadData(Dictionary<TableKey, Table> tables)
+        public override void LoadData(Dictionary<string, Table> tables)
         {
-            var table = tables[TableKey.Localization];
+            var table = tables["Localization"];
 
             Translations = new List<Translation>();
 

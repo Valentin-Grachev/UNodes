@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UNodes.Data;
 
 namespace UNodes.Providers.Test
 {

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UNodes.Data;
 
 namespace UNodes
 {
@@ -11,12 +10,12 @@ namespace UNodes
     public class Table
     {
         public readonly List<List<string>> Cells;
-        public readonly TableKey Key;
+        public readonly string Key;
         public int Rows => Cells.Count;
         public int Columns => Cells[0].Count;
 
 
-        public Table(TableKey key, string csvData)
+        public Table(string key, string csvData)
         {
             Key = key;
             Cells = CsvParcer.Parce(csvData);

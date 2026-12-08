@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 445785632}
   - component: {fileID: 445785635}
   - component: {fileID: 445785634}
+  - component: {fileID: 445785636}
   - component: {fileID: 445785633}
   m_Layer: 0
   m_Name: Startup
@@ -168,9 +169,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _editorConfiguration: {fileID: 0}
-  _buildConfiguration: {fileID: 0}
-  _controllerCreator: {fileID: 445785635}
+  _buildConfigurations:
+  - {fileID: 3861668195662298311}
+  _bootstrap: {fileID: 445785635}
   _paymentHandler: {fileID: 445785634}
+  _saveData: {fileID: 445785636}
   _saveEncoder: {fileID: 445785633}
   _defaultViewerContainer: {fileID: 0}
 --- !u!114 &445785633
@@ -209,6 +212,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8deac2d523a7af42a1c0fda7b136671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &445785636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 445785629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc3933537ee8e7244838ba54ebe9d27f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveData
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1086,6 +1101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd3d280ff7599a341b5a89c3d380d39c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <Symbol>k__BackingField: YANDEX_GAMES
   _localAutosaveIntervalSec:
     enabled: 1
     value: 1

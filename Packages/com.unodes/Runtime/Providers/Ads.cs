@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UNodes.Data;
 
 namespace UNodes
 {
@@ -23,7 +22,7 @@ namespace UNodes
         }
 
 
-        public delegate void AdEvent(AdKey key, Status status);
+        public delegate void AdEvent(string key, Status status);
         public static event AdEvent OnInterstitialHandled, OnRewardedHandled;
 
         private static Provider _provider;
@@ -49,7 +48,7 @@ namespace UNodes
         public static void SetSkipAds(bool value) => _skipAds = value;
         
 
-        public static void ShowRewarded(AdKey key = default, 
+        public static void ShowRewarded(string key = default, 
             Action onRewarded = null, Action<Status> callback = null)
         {
             if (!_provider.IsSupportRewarded)
@@ -79,14 +78,14 @@ namespace UNodes
             }
         }
 
-        public static void ShowInterstitial(AdKey key = default, Action<Status> callback = null)
+        public static void ShowInterstitial(string key = default, Action<Status> callback = null)
         {
             bool cooldownIsPassed = Time.unscaledTime - _adShowUnscaledTime > _interstitialCooldown;
 
             if (!_provider.IsSupportInterstitial)
                 InvokeStatus(Status.NotSupported);
 
-            else if (SaveData.NoAdsIsPurchased)
+            else if (BaseSaveData.NoAdsIsPurchased)
                 InvokeStatus(Status.NoAdsPurchased);
 
             else if (!cooldownIsPassed)

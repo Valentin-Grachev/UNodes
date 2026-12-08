@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UNodes.Data;
 
 namespace UNodes
 {
     public abstract class BasePaymentHandler : MonoBehaviour
     {
-        public abstract void ApplyPurchaseReward(ProductKey productKey);
+        public abstract void ApplyPurchaseReward(string productKey);
     }
 
     public static class Payments
@@ -16,14 +15,14 @@ namespace UNodes
         {
             public abstract bool IsSupportPayments { get; }
 
-            public abstract string GetPriceText(ProductKey productKey);
-            public abstract void Purchase(ProductKey productKey, Action<bool> onHandled);
-            public abstract List<ProductKey> GetNonHandledProducts();
+            public abstract string GetPriceText(string productKey);
+            public abstract void Purchase(string productKey, Action<bool> onHandled);
+            public abstract List<string> GetNonHandledProducts();
             public abstract void DeletePurchases(Action<bool> onHandled);
-            public abstract void HandleSuccessReward(ProductKey productKey);
+            public abstract void HandleSuccessReward(string productKey);
         }
 
-        public delegate void PaymentEvent(ProductKey productKey, bool success);
+        public delegate void PaymentEvent(string productKey, bool success);
         public static event PaymentEvent OnPaymentHandled;
 
 
@@ -43,10 +42,10 @@ namespace UNodes
 
         public static bool IsSupportPayments => _provider.IsSupportPayments;
 
-        public static string GetPriceText(ProductKey productKey) 
+        public static string GetPriceText(string productKey) 
             => _provider.GetPriceText(productKey);
 
-        public static void Purchase(ProductKey productKey, Action<bool> onHandled = null)
+        public static void Purchase(string productKey, Action<bool> onHandled = null)
         {
             if (_provider.IsSupportPayments)
             {
@@ -69,14 +68,14 @@ namespace UNodes
             
         }
 
-        public static List<ProductKey> GetNonHandledProducts() 
+        public static List<string> GetNonHandledProducts() 
             => _provider.GetNonHandledProducts();
 
         public static void DeletePurchases(Action<bool> onHandled = null) 
             => _provider.DeletePurchases(onHandled);
 
 
-        public static void HandlePayments(List<ProductKey> productKeys)
+        public static void HandlePayments(List<string> productKeys)
         {
             foreach (var productKey in productKeys)
                 _paymentHandler.ApplyPurchaseReward(productKey);

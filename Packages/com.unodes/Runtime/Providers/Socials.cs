@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UNodes.Data;
 
 namespace UNodes
 {
@@ -29,14 +28,14 @@ namespace UNodes
             });
 
         public static bool IsSupportInvite => _provider.IsSupportInvite;
-        public static bool IsRateGameAvailable => _provider.IsRateGameAvailable && !SaveData.GameWasRated;
+        public static bool IsRateGameAvailable => _provider.IsRateGameAvailable && !BaseSaveData.GameWasRated;
         public static bool IsSupportOpenUrl => _provider.IsSupportOpenUrl;
 
 
         public static void Invite() => _provider.Invite();
         public static void RateGame(Action<bool> onHandled)
         {
-            if (SaveData.GameWasRated)
+            if (BaseSaveData.GameWasRated)
             {
                 Debug.LogError("[Socials] Game was rated already!");
                 InvokeHandledEvent(false);
@@ -54,7 +53,7 @@ namespace UNodes
             {
                 if (gameWasRated)
                 {
-                    SaveData.GameWasRated = true;
+                    BaseSaveData.GameWasRated = true;
                     Saves.Commit();
                 }
 

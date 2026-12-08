@@ -1,7 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UNodes.Data;
 
 #if GAMEPUSH
 using GamePush;
@@ -17,8 +16,6 @@ namespace UNodes.GamePush
         private bool _isDesktop;
         private bool _gameIsPaused = false;
 
-
-        public override EnvKey EnvKey => EnvKey.GamePush;
 
         public override string PlatformName => "GamePush";
 

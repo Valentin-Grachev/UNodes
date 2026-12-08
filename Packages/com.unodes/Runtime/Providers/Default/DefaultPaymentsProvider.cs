@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UNodes.Data;
 
 
 namespace UNodes.Providers.Default
@@ -12,18 +11,17 @@ namespace UNodes.Providers.Default
         public override void DeletePurchases(Action<bool> onHandled)
             => onHandled?.Invoke(true);
 
-        public override List<ProductKey> GetNonHandledProducts()
-            => new List<ProductKey>();
+        public override List<string> GetNonHandledProducts() => new List<string>();
 
-        public override string GetPriceText(ProductKey productKey)
+        public override string GetPriceText(string productKey)
             => $"Missing";
 
-        public override void HandleSuccessReward(ProductKey productKey) { }
+        public override void HandleSuccessReward(string productKey) { }
 
         public override void Initialize(Action onInitialized)
             => onInitialized?.Invoke();
 
-        public override void Purchase(ProductKey productKey, Action<bool> onHandled)
+        public override void Purchase(string productKey, Action<bool> onHandled)
             => onHandled?.Invoke(false);
 
 
