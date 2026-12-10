@@ -33,7 +33,7 @@ namespace UNodes
 
 
         public static void Invite() => _provider.Invite();
-        public static void RateGame(Action<bool> onHandled)
+        public static void RateGame(Action<bool> onHandled = null)
         {
             if (BaseSaveData.GameWasRated)
             {

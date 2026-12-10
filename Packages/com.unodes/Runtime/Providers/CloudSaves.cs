@@ -29,7 +29,7 @@ namespace UNodes
         public static void Commit(string saveDataString, Action<bool> onHandled = null) 
             => _provider.Commit(saveDataString, onHandled);
 
-        public static void DeleteSaveData(Action<bool> onHandled) 
+        public static void DeleteSaveData(Action<bool> onHandled = null) 
             => _provider.Commit(string.Empty, onHandled);
 
     }
