@@ -74,10 +74,22 @@ namespace UNodes
         public static Vector3 SetZ(this Vector3 vector, float value)
             => new Vector3(vector.x, vector.y, value);
 
+        public static Color SetAlpha(this Color color, float value)
+            => new Color(color.r, color.g, color.b, value);
+
     }
 
 
+    public static class GameObjectExtensions
+    {
+        public static void DestroyChildren(this GameObject gameObject)
+        {
+            Transform transform = gameObject.transform;
 
+            for (int i = transform.childCount - 1; i >= 0; i--)
+                UnityEngine.Object.Destroy(transform.GetChild(i).gameObject);
+        }
+    }
 
 
 
