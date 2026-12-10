@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 
-namespace UNodes.Extensions
+namespace UNodes
 {
     public static class SaveExtensions
     {
@@ -12,6 +12,13 @@ namespace UNodes.Extensions
         private static char DictionaryKeyValueSeparator = '\u200B';
         private static char ListValueSeparator = '\u2009';
 
+
+        public static T SaveStringToSaveable<T>(this string data) where T : ISaveable, new()
+        {
+            var saveable = new T();
+            saveable.ParseSaveString(data);
+            return saveable;
+        }
 
         public static string ToSaveString(this bool value) 
             => value ? "1" : "0";

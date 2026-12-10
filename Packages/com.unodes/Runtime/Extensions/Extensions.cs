@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UNodes.Extensions
+namespace UNodes
 {
     public static class ListExtensions
     {
