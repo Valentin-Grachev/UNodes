@@ -6,7 +6,24 @@ namespace UNodes.Extensions
 {
     public static class ListExtensions
     {
-        
+        public static T GetRandom<T>(this IReadOnlyList<T> list, System.Random random = null)
+        {
+            int index = random != null ? 
+                random.Next(0, list.Count) : UnityEngine.Random.Range(0, list.Count);
+
+            return list[index];
+        }
+
+        public static void Shuffle<T>(this List<T> list, System.Random random = null)
+        {
+            for (int i = list.Count - 1; i > 0; i--)
+            {
+                int j = random != null ? random.Next(0, i + 1) : UnityEngine.Random.Range(0, i + 1);
+                (list[i], list[j]) = (list[j], list[i]);
+            }
+        }
+
+
         public static T FindOrException<T>(this IReadOnlyList<T> list, Predicate<T> predicate)
         {
             for (int i = 0; i < list.Count; i++)
