@@ -82,10 +82,8 @@ namespace UNodes
 
     public static class GameObjectExtensions
     {
-        public static void DestroyChildren(this GameObject gameObject)
+        public static void DestroyChildren(this Transform transform)
         {
-            Transform transform = gameObject.transform;
-
             for (int i = transform.childCount - 1; i >= 0; i--)
                 UnityEngine.Object.Destroy(transform.GetChild(i).gameObject);
         }
