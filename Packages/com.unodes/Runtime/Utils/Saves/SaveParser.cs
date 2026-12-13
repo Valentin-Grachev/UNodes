@@ -30,7 +30,10 @@ namespace UNodes
 
 
         public static string ToString(int value) => value.ToString(CULTURE);
-        public static int ToInt(string data) => int.Parse(data, CULTURE);
+        public static int ToInt(string saveString) => int.Parse(saveString, CULTURE);
+
+        public static string ToString(Enum value) => value.ToString("D");
+        public static T ToEnum<T>(string saveString) where T : struct, Enum => Enum.Parse<T>(saveString);
 
 
         public static string ToString(bool value) => value ? "1" : "0";
