@@ -17,11 +17,6 @@ namespace UNodes
 
     public static class SaveParser
     {
-        private static char DictionaryPairSeparator = '\u202F';
-        private static char DictionaryKeyValueSeparator = '\u200B';
-        private static char ListValueSeparator = '\u2009';
-        private static char ListValueSeparator2 = '\u200A';
-
         private static readonly CultureInfo CULTURE = CultureInfo.InvariantCulture;
 
 
@@ -97,12 +92,10 @@ namespace UNodes
 
 
 
-        public static List<T> ToList<T>(string saveString, Func<string, T> valueParser, int innerLevel = 0)
+        public static List<T> ToList<T>(string saveString, Func<string, T> valueParser, char separator)
         {
             if (string.IsNullOrEmpty(saveString))
                 return new List<T>();
-
-            char separator = innerLevel <= 0 ? ListValueSeparator : ListValueSeparator2;
 
             string[] values = saveString.Split(separator);
             List<T> list = new List<T>(values.Length);
@@ -113,12 +106,10 @@ namespace UNodes
             return list;
         }
 
-        public static string ToString<T>(List<T> list, Func<T, string> valueParser, int innerLevel = 0)
+        public static string ToString<T>(List<T> list, Func<T, string> valueParser, char separator)
         {
             if (list == null || list.Count == 0)
                 return string.Empty;
-
-            char separator = innerLevel <= 0 ? ListValueSeparator : ListValueSeparator2;
 
             return string.Join(separator.ToString(), list.Select(valueParser));
         }
@@ -126,14 +117,15 @@ namespace UNodes
 
 
         public static Dictionary<TKey, TValue> ToDictionary<TKey, TValue>(
-            string saveString, Func<string, TKey> keyParser, Func<string, TValue> valueParser)
+            string saveString, Func<string, TKey> keyParser, Func<string, TValue> valueParser,
+            char keyValueSeparator, char pairSeparator)
         {
             var dictionary = new Dictionary<TKey, TValue>();
             if (string.IsNullOrEmpty(saveString)) return dictionary;
 
-            foreach (string pair in saveString.Split(DictionaryPairSeparator))
+            foreach (string pair in saveString.Split(pairSeparator))
             {
-                int separatorIndex = pair.IndexOf(DictionaryKeyValueSeparator);
+                int separatorIndex = pair.IndexOf(keyValueSeparator);
 
                 if (separatorIndex < 0)
                     throw new FormatException($"Invalid pair: {pair}");
@@ -148,7 +140,7 @@ namespace UNodes
         }
 
         public static string ToString<TKey, TValue>(Dictionary<TKey, TValue> dictionary,
-            Func<TKey, string> keyParser, Func<TValue, string> valueParser)
+            Func<TKey, string> keyParser, Func<TValue, string> valueParser, char keyValueSeparator, char pairSeparator)
         {
             if (dictionary == null || dictionary.Count == 0)
                 return string.Empty;
@@ -158,10 +150,10 @@ namespace UNodes
             foreach (var pair in dictionary)
             {
                 if (builder.Length > 0)
-                    builder.Append(DictionaryPairSeparator);
+                    builder.Append(pairSeparator);
 
                 builder.Append(keyParser(pair.Key));
-                builder.Append(DictionaryKeyValueSeparator);
+                builder.Append(keyValueSeparator);
                 builder.Append(valueParser(pair.Value));
             }
 
