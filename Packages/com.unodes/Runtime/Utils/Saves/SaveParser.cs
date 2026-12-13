@@ -63,6 +63,13 @@ namespace UNodes
             return new DateTime(long.Parse(saveString, CULTURE));
         }
 
+        public static string ToString(TimeSpan value) => value.Ticks.ToString(CULTURE);
+        public static TimeSpan ToTimeSpan(string saveString)
+        {
+            if (string.IsNullOrWhiteSpace(saveString)) return TimeSpan.Zero;
+            return new TimeSpan(long.Parse(saveString, CULTURE));
+        }
+
 
         public static Vector2 ToVector2(string saveString, char separator)
         {
