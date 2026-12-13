@@ -155,7 +155,7 @@ namespace UNodes
         }
 
         private static DateTime GetSaveTime(Dictionary<string, string> saveData)
-            => saveData.GetValueOrDefault(BaseSaveData.SAVE_TIME, "0").SaveStringToDateTime();
+            => SaveParser.ToDateTime(saveData.GetSave("_saveTime"));
 
 
     }

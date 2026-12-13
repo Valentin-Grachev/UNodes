@@ -12,10 +12,6 @@ namespace UNodes
         public static bool GameWasRated;
         public static DateTime SaveTime;
 
-        private const string NO_ADS_IS_PURCHASED = "_noAds";
-        private const string GAME_WAS_RATED = "_gameRated";
-        public const string SAVE_TIME = "_saveTime";
-
 
         public static void SetHandler(BaseSaveData handler) => _handler = handler;
 
@@ -28,9 +24,9 @@ namespace UNodes
         {
             var saveData = new Dictionary<string, string>
             {
-                { NO_ADS_IS_PURCHASED, NoAdsIsPurchased.ToSaveString() },
-                { GAME_WAS_RATED, GameWasRated.ToSaveString() },
-                { SAVE_TIME, SaveTime.ToSaveString() },
+                { "_noAds", SaveParser.ToString(NoAdsIsPurchased) },
+                { "_gameRated", SaveParser.ToString(GameWasRated) },
+                { "_saveTime", SaveParser.ToString(SaveTime) },
             };
 
             foreach (var data in _handler.GetSaveData())
@@ -41,9 +37,9 @@ namespace UNodes
 
         public static void RestoreFromSaveDataStatic(Dictionary<string, string> saveData)
         {
-            NoAdsIsPurchased = saveData.GetValueOrDefault(NO_ADS_IS_PURCHASED, "0").SaveStringToBool();
-            GameWasRated = saveData.GetValueOrDefault(GAME_WAS_RATED, "0").SaveStringToBool();
-            SaveTime = saveData.GetValueOrDefault(SAVE_TIME, "0").SaveStringToDateTime();
+            NoAdsIsPurchased = SaveParser.ToBool(saveData.GetSave("_noAds"));
+            GameWasRated = SaveParser.ToBool(saveData.GetSave("_gameRated"));
+            SaveTime = SaveParser.ToDateTime(saveData.GetSave("_saveTime"));
 
             _handler.RestoreFromSaveData(saveData);
         }
