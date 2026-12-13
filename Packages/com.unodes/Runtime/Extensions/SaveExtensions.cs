@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using UnityEngine;
 using System.Text;
 
 namespace UNodes
@@ -13,6 +14,8 @@ namespace UNodes
         private static char ListValueSeparator = '\u2009';
         private static char ListValueSeparator2 = '\u200A';
 
+        private static readonly CultureInfo CULTURE = CultureInfo.InvariantCulture;
+
 
         public static T SaveStringToSaveable<T>(this string data) where T : ISaveable, new()
         {
@@ -21,23 +24,16 @@ namespace UNodes
             return saveable;
         }
 
-        public static string ToSaveString(this bool value) 
-            => value ? "1" : "0";
+        public static string ToSaveString(this bool value) => value ? "1" : "0";
+        public static bool SaveStringToBool(this string data) => data == "0" ? false : true;
 
-        public static bool SaveStringToBool(this string data)
-            => data == "0" ? false : true;
 
-        public static string ToSaveString(this DateTime value)
-            => value.Ticks.ToString(CultureInfo.InvariantCulture);
+        public static string ToSaveString(this DateTime value) => value.Ticks.ToString(CULTURE);
+        public static DateTime SaveStringToDateTime(this string data) => new DateTime(long.Parse(data, CULTURE));
 
-        public static DateTime SaveStringToDateTime(this string data)
-            => new DateTime(long.Parse(data, CultureInfo.InvariantCulture));
 
-        public static string ToSaveString(this int value)
-            => value.ToString(CultureInfo.InvariantCulture);
-
-        public static int SaveStringToInt(this string data)
-            => int.Parse(data, CultureInfo.InvariantCulture);
+        public static string ToSaveString(this int value) => value.ToString(CULTURE);
+        public static int SaveStringToInt(this string data)=> int.Parse(data, CULTURE);
 
 
         public static List<T> SaveStringToList<T>(this string data, Func<string, T> valueParser, int innerLevel = 0)
@@ -113,6 +109,41 @@ namespace UNodes
         }
 
 
+
+        public static Vector2 SaveDataToVector2(this string saveData, char separator = '_')
+        {
+            string[] parts = saveData.Split(separator);
+            return new Vector2(
+                float.Parse(parts[0], CULTURE), 
+                float.Parse(parts[1], CULTURE));
+        }
+
+        public static string ToSaveData(this Vector2 value, char separator = '_')
+        {
+            return string.Join(separator.ToString(),
+                value.x.ToString("R", CULTURE),
+                value.y.ToString("R", CULTURE)
+            );
+        }
+
+        public static Vector3 SaveDataToVector3(this string saveData, char separator = '_')
+        {
+            string[] parts = saveData.Split(separator);
+            return new Vector3(
+                float.Parse(parts[0], CULTURE),
+                float.Parse(parts[1], CULTURE),
+                float.Parse(parts[2], CULTURE)
+            );
+        }
+
+        public static string ToSaveData(this Vector3 value, char separator = '_')
+        {
+            return string.Join(separator.ToString(),
+                value.x.ToString("R", CULTURE),
+                value.y.ToString("R", CULTURE),
+                value.z.ToString("R", CULTURE)
+            );
+        }
 
 
     }
