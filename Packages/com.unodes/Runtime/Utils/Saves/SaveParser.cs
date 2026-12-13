@@ -25,24 +25,24 @@ namespace UNodes
 
 
         public static string ToString(int value) => value.ToString(CULTURE);
-        public static int ToInt(string saveString)
+        public static int ToInt(string saveString, int defaultValue = default)
         {
-            if (string.IsNullOrWhiteSpace(saveString)) return 0;
+            if (string.IsNullOrWhiteSpace(saveString)) return defaultValue;
             return int.Parse(saveString, CULTURE);
         }
 
         public static string ToString(Enum value) => value.ToString("D");
-        public static T ToEnum<T>(string saveString) where T : struct, Enum
+        public static T ToEnum<T>(string saveString, T defaultValue = default) where T : struct, Enum
         {
-            if (string.IsNullOrWhiteSpace(saveString)) return default;
+            if (string.IsNullOrWhiteSpace(saveString)) return defaultValue;
             return Enum.Parse<T>(saveString);
         }
 
 
         public static string ToString(bool value) => value ? "1" : "0";
-        public static bool ToBool(string saveString)
+        public static bool ToBool(string saveString, bool defaultValue = false)
         {
-            if (string.IsNullOrWhiteSpace(saveString)) return false;
+            if (string.IsNullOrWhiteSpace(saveString)) return defaultValue;
             return saveString == "0" ? false : true;
         }
 
@@ -57,16 +57,16 @@ namespace UNodes
 
 
         public static string ToString(DateTime value) => value.Ticks.ToString(CULTURE);
-        public static DateTime ToDateTime(string saveString)
+        public static DateTime ToDateTime(string saveString, DateTime defaultValue = default)
         {
-            if (string.IsNullOrWhiteSpace(saveString)) return DateTime.MinValue;
+            if (string.IsNullOrWhiteSpace(saveString)) return defaultValue;
             return new DateTime(long.Parse(saveString, CULTURE));
         }
 
         public static string ToString(TimeSpan value) => value.Ticks.ToString(CULTURE);
-        public static TimeSpan ToTimeSpan(string saveString)
+        public static TimeSpan ToTimeSpan(string saveString, TimeSpan defaultValue = default)
         {
-            if (string.IsNullOrWhiteSpace(saveString)) return TimeSpan.Zero;
+            if (string.IsNullOrWhiteSpace(saveString)) return defaultValue;
             return new TimeSpan(long.Parse(saveString, CULTURE));
         }
 

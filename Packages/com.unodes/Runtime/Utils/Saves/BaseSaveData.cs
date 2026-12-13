@@ -19,7 +19,6 @@ namespace UNodes
         protected abstract Dictionary<string, string> GetSaveData();
         protected abstract void RestoreFromSaveData(Dictionary<string, string> saveData);
 
-
         public static Dictionary<string, string> GetSaveDataStatic()
         {
             var saveData = new Dictionary<string, string>
@@ -37,9 +36,9 @@ namespace UNodes
 
         public static void RestoreFromSaveDataStatic(Dictionary<string, string> saveData)
         {
-            NoAdsIsPurchased = SaveParser.ToBool(saveData.GetSave("_noAds"));
-            GameWasRated = SaveParser.ToBool(saveData.GetSave("_gameRated"));
-            SaveTime = SaveParser.ToDateTime(saveData.GetSave("_saveTime"));
+            NoAdsIsPurchased = SaveParser.ToBool(saveData.GetSave("_noAds"), false);
+            GameWasRated = SaveParser.ToBool(saveData.GetSave("_gameRated"), false);
+            SaveTime = SaveParser.ToDateTime(saveData.GetSave("_saveTime"), DateTime.MinValue);
 
             _handler.RestoreFromSaveData(saveData);
         }
