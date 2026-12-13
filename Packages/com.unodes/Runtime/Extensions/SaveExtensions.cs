@@ -11,6 +11,7 @@ namespace UNodes
         private static char DictionaryPairSeparator = '\u202F';
         private static char DictionaryKeyValueSeparator = '\u200B';
         private static char ListValueSeparator = '\u2009';
+        private static char ListValueSeparator2 = '\u200A';
 
 
         public static T SaveStringToSaveable<T>(this string data) where T : ISaveable, new()
@@ -39,12 +40,14 @@ namespace UNodes
             => int.Parse(data, CultureInfo.InvariantCulture);
 
 
-        public static List<T> SaveStringToList<T>(this string data, Func<string, T> valueParser)
+        public static List<T> SaveStringToList<T>(this string data, Func<string, T> valueParser, int innerLevel = 0)
         {
             if (string.IsNullOrEmpty(data))
                 return new List<T>();
 
-            string[] values = data.Split(ListValueSeparator);
+            char separator = innerLevel <= 0 ? ListValueSeparator : ListValueSeparator2;
+
+            string[] values = data.Split(separator);
             List<T> list = new List<T>(values.Length);
 
             foreach (string value in values)
@@ -53,12 +56,14 @@ namespace UNodes
             return list;
         }
 
-        public static string ToSaveString<T>(this List<T> list, Func<T, string> valueParser)
+        public static string ToSaveString<T>(this List<T> list, Func<T, string> valueParser, int innerLevel = 0)
         {
             if (list == null || list.Count == 0)
                 return string.Empty;
 
-            return string.Join(ListValueSeparator.ToString(), list.Select(valueParser));
+            char separator = innerLevel <= 0 ? ListValueSeparator : ListValueSeparator2;
+
+            return string.Join(separator.ToString(), list.Select(valueParser));
         }
 
 
