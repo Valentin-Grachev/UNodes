@@ -52,42 +52,42 @@ namespace UNodes
         public static DateTime ToDateTime(string data) => new DateTime(long.Parse(data, CULTURE));
 
 
-        public static Vector2 ToVector2(string saveString, char separator = '_')
+        public static Vector2 ToVector2(string saveString, char separator)
         {
             string[] parts = saveString.Split(separator);
             return new Vector2(float.Parse(parts[0], CULTURE), float.Parse(parts[1], CULTURE));
         }
 
-        public static string ToString(Vector2 value, char separator = '_')
+        public static string ToString(Vector2 value, char separator)
             => string.Join(separator.ToString(), value.x.ToString("R", CULTURE), value.y.ToString("R", CULTURE));
 
 
-        public static Vector3 ToVector3(string saveString, char separator = '_')
+        public static Vector3 ToVector3(string saveString, char separator)
         {
             string[] parts = saveString.Split(separator);
             return new Vector3(float.Parse(parts[0], CULTURE), float.Parse(parts[1], CULTURE), float.Parse(parts[2], CULTURE));
         }
 
-        public static string ToString(Vector3 value, char separator = '_')
+        public static string ToString(Vector3 value, char separator)
             => string.Join(separator.ToString(), value.x.ToString("R", CULTURE), value.y.ToString("R", CULTURE), value.z.ToString("R", CULTURE));
 
-        public static Vector2Int ToVector2Int(string saveString, char separator = '_')
+        public static Vector2Int ToVector2Int(string saveString, char separator)
         {
             string[] parts = saveString.Split(separator);
             return new Vector2Int(int.Parse(parts[0], CULTURE), int.Parse(parts[1], CULTURE));
         }
 
-        public static string ToString(Vector2Int value, char separator = '_')
+        public static string ToString(Vector2Int value, char separator)
             => string.Join(separator.ToString(), value.x.ToString(CULTURE), value.y.ToString(CULTURE));
 
 
-        public static Vector3Int ToVector3Int(string saveString, char separator = '_')
+        public static Vector3Int ToVector3Int(string saveString, char separator)
         {
             string[] parts = saveString.Split(separator);
             return new Vector3Int(int.Parse(parts[0], CULTURE), int.Parse(parts[1], CULTURE), int.Parse(parts[2], CULTURE));
         }
 
-        public static string ToString(Vector3Int value, char separator = '_')
+        public static string ToString(Vector3Int value, char separator)
             => string.Join(separator.ToString(), value.x.ToString(CULTURE), value.y.ToString(CULTURE), value.z.ToString(CULTURE));
 
 
