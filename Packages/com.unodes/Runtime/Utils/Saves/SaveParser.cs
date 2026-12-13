@@ -25,10 +25,18 @@ namespace UNodes
 
 
         public static string ToString(int value) => value.ToString(CULTURE);
-        public static int ToInt(string saveString) => int.Parse(saveString, CULTURE);
+        public static int ToInt(string saveString)
+        {
+            if (string.IsNullOrWhiteSpace(saveString)) return 0;
+            return int.Parse(saveString, CULTURE);
+        }
 
         public static string ToString(Enum value) => value.ToString("D");
-        public static T ToEnum<T>(string saveString) where T : struct, Enum => Enum.Parse<T>(saveString);
+        public static T ToEnum<T>(string saveString) where T : struct, Enum
+        {
+            if (string.IsNullOrWhiteSpace(saveString)) return default;
+            return Enum.Parse<T>(saveString);
+        }
 
 
         public static string ToString(bool value) => value ? "1" : "0";
@@ -49,11 +57,16 @@ namespace UNodes
 
 
         public static string ToString(DateTime value) => value.Ticks.ToString(CULTURE);
-        public static DateTime ToDateTime(string data) => new DateTime(long.Parse(data, CULTURE));
+        public static DateTime ToDateTime(string saveString)
+        {
+            if (string.IsNullOrWhiteSpace(saveString)) return DateTime.MinValue;
+            return new DateTime(long.Parse(saveString, CULTURE));
+        }
 
 
         public static Vector2 ToVector2(string saveString, char separator)
         {
+            if (string.IsNullOrWhiteSpace(saveString)) return Vector2.zero;
             string[] parts = saveString.Split(separator);
             return new Vector2(float.Parse(parts[0], CULTURE), float.Parse(parts[1], CULTURE));
         }
@@ -64,6 +77,7 @@ namespace UNodes
 
         public static Vector3 ToVector3(string saveString, char separator)
         {
+            if (string.IsNullOrWhiteSpace(saveString)) return Vector3.zero;
             string[] parts = saveString.Split(separator);
             return new Vector3(float.Parse(parts[0], CULTURE), float.Parse(parts[1], CULTURE), float.Parse(parts[2], CULTURE));
         }
@@ -73,6 +87,7 @@ namespace UNodes
 
         public static Vector2Int ToVector2Int(string saveString, char separator)
         {
+            if (string.IsNullOrWhiteSpace(saveString)) return Vector2Int.zero;
             string[] parts = saveString.Split(separator);
             return new Vector2Int(int.Parse(parts[0], CULTURE), int.Parse(parts[1], CULTURE));
         }
@@ -83,6 +98,7 @@ namespace UNodes
 
         public static Vector3Int ToVector3Int(string saveString, char separator)
         {
+            if (string.IsNullOrWhiteSpace(saveString)) return Vector3Int.zero;
             string[] parts = saveString.Split(separator);
             return new Vector3Int(int.Parse(parts[0], CULTURE), int.Parse(parts[1], CULTURE), int.Parse(parts[2], CULTURE));
         }
