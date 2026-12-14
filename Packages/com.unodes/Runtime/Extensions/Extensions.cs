@@ -53,6 +53,11 @@ namespace UNodes
         }
 
 
+        public static void AddUnique<T>(this List<T> list, T item)
+        {
+            if (list.Contains(item)) return;
+            list.Add(item);
+        }
 
     }
 
