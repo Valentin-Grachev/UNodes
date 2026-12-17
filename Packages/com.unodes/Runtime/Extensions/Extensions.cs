@@ -53,6 +53,9 @@ namespace UNodes
         }
 
 
+        public static T GetOrDefault<T>(this IReadOnlyList<T> list, int index, T defaultValue)
+            => index < list.Count ? list[index] : defaultValue;
+
         public static void AddUnique<T>(this List<T> list, T item)
         {
             if (list.Contains(item)) return;
