@@ -53,8 +53,15 @@ namespace UNodes
         }
 
 
-        public static T GetOrDefault<T>(this IReadOnlyList<T> list, int index, T defaultValue)
+        public static T GetOrDefault<T>(this IReadOnlyList<T> list, int index, T defaultValue = default)
             => index < list.Count ? list[index] : defaultValue;
+
+        public static void SetOrExpand<T>(this List<T> list, int index, T value, T defaultValue = default)
+        {
+            while (index >= list.Count) list.Add(defaultValue);
+            list[index] = value;
+        }
+
 
         public static void AddUnique<T>(this List<T> list, T item)
         {
